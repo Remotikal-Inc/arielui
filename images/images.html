@@ -1,33 +1,46 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>ArielUI — Responsive Image Components</title>
+</head>
+<body style="margin:0; min-width:0;">
 <!-- arielui · responsive image components -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
 
 <style>
+/* Keep the component contained inside its parent viewport. */
+.aui-images,
+.aui-images *,
+.aui-images *::before,
+.aui-images *::after {
+  box-sizing: border-box;
+}
+
 .aui-images {
   --aui-bg: #f7f7f5;
   --aui-surface: #ffffff;
   --aui-text: #242522;
   --aui-secondary: #777873;
   --aui-border: #e5e5e1;
-  --aui-radius: 28px;
-  --aui-gap: 18px;
+  --aui-radius: 24px;
+  --aui-gap: 20px;
 
+  display: block;
   width: 100%;
+  max-width: 1440px;
   min-width: 0;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 40px);
   color: var(--aui-text);
   font-family: "Geist", sans-serif;
-  box-sizing: border-box;
-}
-
-.aui-images *,
-.aui-images *::before,
-.aui-images *::after {
-  box-sizing: border-box;
+  overflow: clip;
 }
 
 .aui-images img {
@@ -37,8 +50,9 @@
 
 .aui-section {
   width: 100%;
+  max-width: 100%;
   min-width: 0;
-  margin: 0 0 64px;
+  margin: 0 0 clamp(44px, 5vw, 68px);
 }
 
 .aui-section-header {
@@ -46,100 +60,98 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 22px;
+  min-width: 0;
+  margin-bottom: clamp(16px, 2vw, 24px);
 }
 
 .aui-section-header h2 {
+  min-width: 0;
   margin: 0;
-  font-size: clamp(25px, 4vw, 38px);
+  font-size: clamp(26px, 3vw, 38px);
   line-height: 1.1;
   font-weight: 650;
   letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
 }
 
 .aui-section-header a {
+  flex: 0 0 auto;
   color: #3478e5;
   text-decoration: none;
   font-size: 14px;
   white-space: nowrap;
 }
 
-/* Responsive image */
-
-.aui-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-  object-position: center;
-}
-
+/* Image frames: the wrapper defines the ratio; the image fills it. */
 .aui-image-frame {
   position: relative;
+  display: block;
   width: 100%;
+  max-width: 100%;
   min-width: 0;
   overflow: hidden;
   background: #e9e9e6;
   border-radius: var(--aui-radius);
+  isolation: isolate;
 }
 
-.aui-image-frame--square {
-  aspect-ratio: 1 / 1;
-}
-
-.aui-image-frame--landscape {
-  aspect-ratio: 16 / 9;
-}
-
-.aui-image-frame--portrait {
-  aspect-ratio: 4 / 5;
-}
-
-.aui-image-frame--wide {
-  aspect-ratio: 2.1 / 1;
-}
+.aui-image-frame--square { aspect-ratio: 1 / 1; }
+.aui-image-frame--landscape { aspect-ratio: 4 / 3; }
+.aui-image-frame--portrait { aspect-ratio: 4 / 5; }
+.aui-image-frame--wide { aspect-ratio: 16 / 9; }
 
 .aui-image-frame > img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  max-width: none;
   object-fit: cover;
   object-position: center;
-  transition: transform 600ms cubic-bezier(.2,.7,.2,1);
+  transition: transform 550ms cubic-bezier(.2,.7,.2,1);
 }
 
-@media (hover: hover) {
+.aui-image-frame--contain > img {
+  object-fit: contain;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .aui-image-frame:hover > img {
     transform: scale(1.035);
   }
 }
 
-/* Image grid */
-
+/* Responsive image grid: 3 desktop / 2 tablet / 2 mobile. */
 .aui-image-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--aui-gap);
   width: 100%;
+  min-width: 0;
 }
 
-.aui-image-grid--three {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.aui-image-grid > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
-/* Carousel base */
-
+/* Product carousel */
 .aui-carousel {
   position: relative;
   width: 100%;
+  max-width: 100%;
   min-width: 0;
+  overflow: hidden;
 }
 
 .aui-carousel-track {
   display: flex;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   gap: var(--aui-gap);
+  padding: 0;
+  margin: 0;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
@@ -155,7 +167,9 @@
 
 .aui-carousel-card {
   flex: 0 0 calc((100% - 2 * var(--aui-gap)) / 3);
+  width: calc((100% - 2 * var(--aui-gap)) / 3);
   min-width: 0;
+  max-width: 100%;
   scroll-snap-align: start;
   overflow: hidden;
   border-radius: var(--aui-radius);
@@ -167,7 +181,8 @@
 }
 
 .aui-card-content {
-  padding: 16px 2px 4px;
+  min-width: 0;
+  padding: 15px 2px 4px;
 }
 
 .aui-card-content h3 {
@@ -176,6 +191,7 @@
   line-height: 1.25;
   font-weight: 600;
   letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
 }
 
 .aui-card-content p {
@@ -186,7 +202,6 @@
 }
 
 /* Carousel controls */
-
 .aui-carousel-controls {
   display: flex;
   justify-content: flex-end;
@@ -198,10 +213,11 @@
 .aui-carousel-button {
   display: grid;
   place-items: center;
+  flex: 0 0 42px;
   width: 42px;
   height: 42px;
   padding: 0;
-  border: 0;
+  border: 1px solid var(--aui-border);
   border-radius: 50%;
   background: var(--aui-surface);
   color: var(--aui-text);
@@ -210,7 +226,7 @@
   transition: opacity 180ms ease, background 180ms ease;
 }
 
-.aui-carousel-button:hover {
+.aui-carousel-button:hover:not(:disabled) {
   background: var(--aui-border);
 }
 
@@ -219,13 +235,14 @@
   cursor: default;
 }
 
-/* Feature carousel */
-
+/* Editorial / feature carousel */
 .aui-feature-card {
   position: relative;
   flex: 0 0 100%;
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
-  aspect-ratio: 16 / 8.5;
+  aspect-ratio: 16 / 8;
   overflow: hidden;
   scroll-snap-align: start;
   border-radius: var(--aui-radius);
@@ -236,11 +253,12 @@
 .aui-feature-card > img {
   position: absolute;
   inset: 0;
+  z-index: -2;
   width: 100%;
   height: 100%;
+  max-width: none;
   object-fit: cover;
   object-position: center;
-  z-index: -2;
 }
 
 .aui-feature-card::after {
@@ -250,86 +268,102 @@
   z-index: -1;
   background: linear-gradient(
     180deg,
-    rgba(0,0,0,.05) 15%,
-    rgba(0,0,0,.15) 45%,
+    rgba(0,0,0,.02) 10%,
+    rgba(0,0,0,.12) 42%,
     rgba(0,0,0,.72) 100%
   );
 }
 
 .aui-feature-content {
   position: absolute;
-  left: clamp(20px, 5vw, 56px);
-  right: clamp(20px, 5vw, 56px);
+  left: clamp(22px, 5vw, 60px);
+  right: clamp(22px, 5vw, 60px);
   bottom: clamp(22px, 5vw, 52px);
   max-width: 650px;
-  color: white;
+  color: #fff;
 }
 
 .aui-feature-content h3 {
   margin: 0 0 10px;
-  font-size: clamp(25px, 4.5vw, 48px);
+  font-size: clamp(28px, 4.5vw, 50px);
   line-height: 1.05;
   font-weight: 650;
   letter-spacing: -.045em;
+  overflow-wrap: anywhere;
 }
 
 .aui-feature-content p {
   max-width: 480px;
   margin: 0;
-  color: rgba(255,255,255,.82);
+  color: rgba(255,255,255,.84);
   font-size: clamp(14px, 1.5vw, 17px);
   line-height: 1.5;
 }
 
 /* Tablet */
-
 @media (max-width: 900px) {
+  .aui-images {
+    --aui-gap: 16px;
+    --aui-radius: 22px;
+  }
+
+  .aui-image-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .aui-carousel-card {
     flex-basis: calc((100% - var(--aui-gap)) / 2);
+    width: calc((100% - var(--aui-gap)) / 2);
   }
 
   .aui-feature-card {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
   }
 }
 
 /* Mobile */
-
 @media (max-width: 600px) {
   .aui-images {
-    --aui-radius: 22px;
     --aui-gap: 12px;
+    --aui-radius: 18px;
+    padding-inline: 14px;
   }
 
   .aui-section {
-    margin-bottom: 46px;
+    margin-bottom: 40px;
   }
 
   .aui-section-header {
-    align-items: center;
-    margin-bottom: 16px;
+    gap: 10px;
+    margin-bottom: 15px;
   }
 
   .aui-section-header h2 {
-    font-size: 27px;
+    font-size: clamp(24px, 6vw, 29px);
   }
 
   .aui-section-header a {
-    font-size: 13px;
+    font-size: 12px;
   }
 
-  .aui-image-grid,
-  .aui-image-grid--three {
-    grid-template-columns: minmax(0, 1fr);
+  .aui-image-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .aui-image-frame--square {
+    aspect-ratio: 4 / 3;
   }
 
   .aui-carousel-track {
-    padding-right: 18px;
-    margin-right: -18px;
+    gap: 12px;
+    padding: 0 14px 0 0;
+    margin: 0;
   }
 
   .aui-carousel-card {
-    flex-basis: 86%;
+    flex: 0 0 86%;
+    width: 86%;
   }
 
   .aui-carousel-card .aui-image-frame--landscape {
@@ -354,35 +388,40 @@
 
   .aui-feature-card {
     flex-basis: 100%;
+    width: 100%;
     aspect-ratio: 4 / 5;
   }
 
   .aui-feature-content {
-    left: 22px;
-    right: 22px;
-    bottom: 26px;
+    left: 21px;
+    right: 21px;
+    bottom: 24px;
   }
 
   .aui-feature-content h3 {
-    font-size: 32px;
+    font-size: clamp(28px, 8vw, 34px);
   }
 
   .aui-feature-content p {
     font-size: 14px;
   }
-
-  .aui-image-frame--wide {
-    aspect-ratio: 4 / 3;
-  }
 }
 
+/* Very narrow phones */
 @media (max-width: 360px) {
   .aui-images {
-    --aui-radius: 19px;
+    padding-inline: 12px;
+    --aui-gap: 9px;
+    --aui-radius: 15px;
+  }
+
+  .aui-image-grid {
+    gap: 9px;
   }
 
   .aui-carousel-card {
-    flex-basis: 92%;
+    flex-basis: 90%;
+    width: 90%;
   }
 
   .aui-section-header h2 {
@@ -402,14 +441,12 @@
 
 <div class="aui-images">
 
-  <!-- Responsive image examples -->
-
   <section class="aui-section">
     <div class="aui-section-header">
       <h2>Images.</h2>
     </div>
 
-    <div class="aui-image-grid aui-image-grid--three">
+    <div class="aui-image-grid">
       <div class="aui-image-frame aui-image-frame--square">
         <img
           src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900&q=85"
@@ -417,7 +454,7 @@
             https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=400&q=80 400w,
             https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800&q=85 800w,
             https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200&q=85 1200w"
-          sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+          sizes="(max-width: 600px) 46vw, (max-width: 900px) 46vw, 30vw"
           alt="Mountain landscape"
           loading="lazy"
           decoding="async">
@@ -426,7 +463,7 @@
       <div class="aui-image-frame aui-image-frame--square">
         <img
           src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=900&q=85"
-          sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+          sizes="(max-width: 600px) 46vw, (max-width: 900px) 46vw, 30vw"
           alt="Ocean waves"
           loading="lazy"
           decoding="async">
@@ -435,15 +472,13 @@
       <div class="aui-image-frame aui-image-frame--square">
         <img
           src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900&q=85"
-          sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+          sizes="(max-width: 600px) 46vw, (max-width: 900px) 46vw, 30vw"
           alt="Forest"
           loading="lazy"
           decoding="async">
       </div>
     </div>
   </section>
-
-  <!-- Product carousel -->
 
   <section class="aui-section">
     <div class="aui-section-header">
@@ -458,7 +493,7 @@
           <div class="aui-image-frame aui-image-frame--landscape">
             <img
               src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=1000&q=85"
-              sizes="(max-width: 600px) 86vw, (max-width: 900px) 50vw, 33vw"
+              sizes="(max-width: 600px) 86vw, (max-width: 900px) 48vw, 31vw"
               alt="Smartphone"
               loading="lazy"
               decoding="async">
@@ -473,7 +508,7 @@
           <div class="aui-image-frame aui-image-frame--landscape">
             <img
               src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=1000&q=85"
-              sizes="(max-width: 600px) 86vw, (max-width: 900px) 50vw, 33vw"
+              sizes="(max-width: 600px) 86vw, (max-width: 900px) 48vw, 31vw"
               alt="Laptop"
               loading="lazy"
               decoding="async">
@@ -488,7 +523,7 @@
           <div class="aui-image-frame aui-image-frame--landscape">
             <img
               src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=1000&q=85"
-              sizes="(max-width: 600px) 86vw, (max-width: 900px) 50vw, 33vw"
+              sizes="(max-width: 600px) 86vw, (max-width: 900px) 48vw, 31vw"
               alt="Headphones"
               loading="lazy"
               decoding="async">
@@ -503,7 +538,7 @@
           <div class="aui-image-frame aui-image-frame--landscape">
             <img
               src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1000&q=85"
-              sizes="(max-width: 600px) 86vw, (max-width: 900px) 50vw, 33vw"
+              sizes="(max-width: 600px) 86vw, (max-width: 900px) 48vw, 31vw"
               alt="Watch"
               loading="lazy"
               decoding="async">
@@ -527,8 +562,6 @@
     </div>
   </section>
 
-  <!-- Full-width feature carousel -->
-
   <section class="aui-section">
     <div class="aui-section-header">
       <h2>Get the highlights.</h2>
@@ -541,7 +574,7 @@
         <article class="aui-feature-card">
           <img
             src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1800&q=90"
-            sizes="100vw"
+            sizes="(max-width: 600px) 92vw, 92vw"
             alt="Mountain landscape at night"
             loading="lazy"
             decoding="async">
@@ -554,7 +587,7 @@
         <article class="aui-feature-card">
           <img
             src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1800&q=90"
-            sizes="100vw"
+            sizes="(max-width: 600px) 92vw, 92vw"
             alt="Sunrise over a landscape"
             loading="lazy"
             decoding="async">
@@ -567,7 +600,7 @@
         <article class="aui-feature-card">
           <img
             src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=1800&q=90"
-            sizes="100vw"
+            sizes="(max-width: 600px) 92vw, 92vw"
             alt="Sunlight through a forest"
             loading="lazy"
             decoding="async">
@@ -615,197 +648,23 @@ document.querySelectorAll("[data-aui-carousel]").forEach((carousel) => {
   };
 
   prev.addEventListener("click", () => {
-    track.scrollBy({
-      left: -getScrollAmount(),
-      behavior: "smooth"
-    });
+    track.scrollBy({ left: -getScrollAmount(), behavior: "smooth" });
   });
 
   next.addEventListener("click", () => {
-    track.scrollBy({
-      left: getScrollAmount(),
-      behavior: "smooth"
-    });
+    track.scrollBy({ left: getScrollAmount(), behavior: "smooth" });
   });
 
   track.addEventListener("scroll", updateControls, { passive: true });
   window.addEventListener("resize", updateControls);
 
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(updateControls).observe(track);
+  }
+
   updateControls();
 });
 </script>
 
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
-<style>
-/* page-level width protection */
-
-html {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: clip;
-}
-
-body {
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
-  overflow-x: clip;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-.aui-images {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  overflow-x: clip;
-}
-
-.aui-section {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  overflow: hidden;
-}
-
-.aui-section-header {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  flex-wrap: wrap;
-}
-
-.aui-section-header h2 {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-/* images must stay inside their parent */
-
-.aui-images img {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-}
-
-.aui-image-grid {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.aui-image-grid > * {
-  min-width: 0;
-  max-width: 100%;
-}
-
-/* carousel stays inside page */
-
-.aui-carousel {
-  display: block;
-  position: relative;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  overflow: hidden;
-}
-
-.aui-carousel-track {
-  display: flex;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-}
-
-.aui-carousel-card,
-.aui-feature-card {
-  min-width: 0;
-  max-width: 100%;
-}
-
-.aui-carousel-card {
-  flex-shrink: 0;
-}
-
-.aui-feature-card {
-  flex-shrink: 0;
-}
-
-.aui-image-frame {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-}
-
-.aui-image-frame img {
-  max-width: 100%;
-}
-
-/* mobile */
-
-@media (max-width: 600px) {
-  .aui-images {
-    --aui-radius: 22px;
-    --aui-gap: 12px;
-  }
-
-  .aui-section {
-    margin-bottom: 42px;
-  }
-
-  .aui-image-grid,
-  .aui-image-grid--three {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .aui-carousel-track {
-    gap: 12px;
-    padding: 0;
-    margin: 0;
-  }
-
-  .aui-carousel-card {
-    flex: 0 0 88%;
-    width: 88%;
-  }
-
-  .aui-feature-card {
-    flex: 0 0 100%;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-  }
-
-  .aui-carousel {
-    overflow: hidden;
-  }
-
-  .aui-section-header {
-    gap: 10px;
-  }
-
-  .aui-section-header h2 {
-    font-size: clamp(23px, 7vw, 28px);
-  }
-}
-
-@media (max-width: 360px) {
-  .aui-carousel-card {
-    flex-basis: 92%;
-    width: 92%;
-  }
-}
-</style>
+</body>
+</html>
