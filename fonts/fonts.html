@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F7F7F5">
+  <title>Typography — ArielUI</title>
+
+  <style>
+    @font-face {
+      font-family: "Geist";
+      src: url("./fonts/Geist-Variable.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Geist Mono";
+      src: url("./fonts/GeistMono-Variable.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    :root {
+      --font-sans: "Geist", sans-serif;
+      --font-mono: "Geist Mono", monospace;
+
+      --background: #F7F7F5;
+      --foreground: #242522;
+      --secondary: #777873;
+      --border: #E5E5E1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 64px 7%;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1 {
+      font-size: clamp(40px, 6vw, 56px);
+      font-weight: 600;
+      letter-spacing: -0.065em;
+      margin: 0 0 12px;
+    }
+
+    h2 {
+      font-size: 21px;
+      font-weight: 550;
+      letter-spacing: -0.04em;
+      margin: 0 0 24px;
+    }
+
+    p {
+      color: var(--secondary);
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    section {
+      padding: 42px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .family {
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      margin: 0 0 24px;
+    }
+
+    .alphabet {
+      font-size: clamp(25px, 4vw, 40px);
+      line-height: 1.6;
+      letter-spacing: -0.035em;
+      overflow-wrap: anywhere;
+    }
+
+    .alphabet-small {
+      font-size: 15px;
+      color: var(--secondary);
+      line-height: 2;
+      overflow-wrap: anywhere;
+      margin-top: 18px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .weights {
+      display: grid;
+      gap: 18px;
+    }
+
+    .weight {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+
+    .weight-sample {
+      font-size: 23px;
+    }
+
+    .weight-value {
+      font-family: var(--font-mono);
+      color: var(--secondary);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .scale {
+      display: grid;
+      gap: 30px;
+    }
+
+    .scale-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .scale-info {
+      font-family: var(--font-mono);
+      color: var(--secondary);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    @media(max-width:600px) {
+      body {
+        padding: 40px 22px;
+      }
+
+      .scale-item {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<main>
+
+  <h1>Typography</h1>
+
+  <section>
+    <h2>Geist Sans</h2>
+
+    <div class="alphabet">
+      Aa Bb Cc Dd Ee Ff Gg<br>
+      Hh Ii Jj Kk Ll Mm Nn<br>
+      Oo Pp Qq Rr Ss Tt Uu
+    </div>
+
+    <div class="alphabet-small">
+      ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>
+      abcdefghijklmnopqrstuvwxyz<br>
+      0123456789 !@#$%^&*()
+    </div>
+
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      Sed do eiusmod tempor incididunt ut labore et dolore magna
+      aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+      ullamco laboris nisi ut aliquip ex ea commodo consequat.
+    </p>
+  </section>
+
+  <section>
+    <h2>Geist Mono</h2>
+
+    <div class="alphabet mono">
+      Aa Bb Cc Dd Ee Ff Gg<br>
+      Hh Ii Jj Kk Ll Mm Nn<br>
+      Oo Pp Qq Rr Ss Tt Uu
+    </div>
+
+    <div class="alphabet-small mono">
+      ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>
+      abcdefghijklmnopqrstuvwxyz<br>
+      0123456789 !@#$%^&*()
+    </div>
+
+    <p class="mono">
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      Sed do eiusmod tempor incididunt ut labore et dolore magna
+      aliqua.
+    </p>
+  </section>
+
+  <section>
+    <h2>Weights</h2>
+
+    <div class="weights">
+      <div class="weight">
+        <span class="weight-sample" style="font-weight:400">Lorem ipsum</span>
+        <span class="weight-value">400</span>
+      </div>
+
+      <div class="weight">
+        <span class="weight-sample" style="font-weight:450">Lorem ipsum</span>
+        <span class="weight-value">450</span>
+      </div>
+
+      <div class="weight">
+        <span class="weight-sample" style="font-weight:500">Lorem ipsum</span>
+        <span class="weight-value">500</span>
+      </div>
+
+      <div class="weight">
+        <span class="weight-sample" style="font-weight:550">Lorem ipsum</span>
+        <span class="weight-value">550</span>
+      </div>
+
+      <div class="weight">
+        <span class="weight-sample" style="font-weight:600">Lorem ipsum</span>
+        <span class="weight-value">600</span>
+      </div>
+
+      <div class="weight">
+        <span class="weight-sample" style="font-weight:700">Lorem ipsum</span>
+        <span class="weight-value">700</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Type scale</h2>
+
+    <div class="scale">
+      <div class="scale-item">
+        <span style="font-size:48px;font-weight:600">Lorem ipsum</span>
+        <span class="scale-info">48px</span>
+      </div>
+
+      <div class="scale-item">
+        <span style="font-size:36px;font-weight:600">Lorem ipsum</span>
+        <span class="scale-info">36px</span>
+      </div>
+
+      <div class="scale-item">
+        <span style="font-size:30px;font-weight:550">Lorem ipsum</span>
+        <span class="scale-info">30px</span>
+      </div>
+
+      <div class="scale-item">
+        <span style="font-size:24px;font-weight:550">Lorem ipsum</span>
+        <span class="scale-info">24px</span>
+      </div>
+
+      <div class="scale-item">
+        <span style="font-size:18px">Lorem ipsum</span>
+        <span class="scale-info">18px</span>
+      </div>
+
+      <div class="scale-item">
+        <span style="font-size:16px">Lorem ipsum</span>
+        <span class="scale-info">16px</span>
+      </div>
+
+      <div class="scale-item">
+        <span style="font-size:14px">Lorem ipsum</span>
+        <span class="scale-info">14px</span>
+      </div>
+
+      <div class="scale-item">
+        <span style="font-size:12px">Lorem ipsum</span>
+        <span class="scale-info">12px</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

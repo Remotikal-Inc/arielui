@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F7F7F5">
+
+  <title>Colors — ArielUI</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css"
+  >
+
+  <style>
+    @font-face {
+      font-family: "Geist";
+      src: url("./fonts/Geist-Variable.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Geist Mono";
+      src: url("./fonts/GeistMono-Variable.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light;
+
+      --background: #F7F7F5;
+      --surface: #FFFFFF;
+      --surface-secondary: #EEEEEB;
+
+      --foreground: #242522;
+      --secondary: #777873;
+      --muted: #A1A199;
+
+      --border: #E5E5E1;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+
+      --background: #151515;
+      --surface: #1D1D1D;
+      --surface-secondary: #252525;
+
+      --foreground: #F2F0EB;
+      --secondary: #AAA8A2;
+      --muted: #85837D;
+
+      --border: #303030;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 64px 7%;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: "Geist", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1 {
+      font-size: clamp(40px, 6vw, 56px);
+      font-weight: 600;
+      letter-spacing: -0.065em;
+      margin: 0;
+    }
+
+    h2 {
+      font-size: 21px;
+      font-weight: 550;
+      letter-spacing: -0.04em;
+      margin: 0 0 22px;
+    }
+
+    section {
+      padding: 42px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .theme-toggle {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--foreground);
+      font-size: 19px;
+      cursor: pointer;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .preview {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .preview h2 {
+      font-size: 30px;
+      margin: 12px 0;
+    }
+
+    .preview p {
+      color: var(--secondary);
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .swatch {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    .swatch-color {
+      height: 90px;
+      background: var(--swatch);
+    }
+
+    .swatch-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 13px;
+    }
+
+    .swatch-name {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .hex {
+      font-family: "Geist Mono", monospace;
+      font-size: 11px;
+      color: var(--secondary);
+    }
+
+    .text-preview {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    .primary {
+      color: var(--foreground);
+      font-size: 26px;
+      font-weight: 550;
+      letter-spacing: -0.04em;
+    }
+
+    .secondary {
+      color: var(--secondary);
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .mono {
+      font-family: "Geist Mono", monospace;
+      font-size: 11px;
+      color: var(--secondary);
+    }
+
+    @media(max-width:600px) {
+      body {
+        padding: 40px 20px;
+      }
+
+      .swatch-info {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<main>
+
+  <header class="header">
+    <h1>Colors</h1>
+
+    <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">
+      <i class="ph-fill ph-moon" id="themeIcon"></i>
+    </button>
+  </header>
+
+  <section>
+    <h2>Preview</h2>
+
+    <div class="preview">
+      <h2>Lorem ipsum dolor sit amet.</h2>
+
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        Sed do eiusmod tempor incididunt ut labore et dolore magna
+        aliqua. Ut enim ad minim veniam, quis nostrud exercitation.
+      </p>
+
+      <span class="mono">Lorem ipsum · 0123456789</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Palette</h2>
+
+    <div class="swatches">
+
+      <div class="swatch">
+        <div class="swatch-color" style="--swatch:var(--background)"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Background</span>
+          <span class="hex" data-token="background">#F7F7F5</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-color" style="--swatch:var(--surface)"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Surface</span>
+          <span class="hex" data-token="surface">#FFFFFF</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-color" style="--swatch:var(--surface-secondary)"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Secondary surface</span>
+          <span class="hex" data-token="surface-secondary">#EEEEEB</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-color" style="--swatch:var(--foreground)"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Foreground</span>
+          <span class="hex" data-token="foreground">#242522</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-color" style="--swatch:var(--secondary)"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Secondary text</span>
+          <span class="hex" data-token="secondary">#777873</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-color" style="--swatch:var(--muted)"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Muted text</span>
+          <span class="hex" data-token="muted">#A1A199</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-color" style="--swatch:var(--border)"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Border</span>
+          <span class="hex" data-token="border">#E5E5E1</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Text</h2>
+
+    <div class="text-preview">
+      <div class="primary">Lorem ipsum dolor sit amet.</div>
+
+      <p class="secondary">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        Sed do eiusmod tempor incididunt ut labore et dolore magna
+        aliqua. Ut enim ad minim veniam.
+      </p>
+
+      <p class="muted">Lorem ipsum dolor sit amet.</p>
+
+      <div class="mono">
+        Lorem ipsum · 0123456789
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.getElementById("themeToggle");
+  const icon = document.getElementById("themeIcon");
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+  const palettes = {
+    light: {
+      background: "#F7F7F5",
+      surface: "#FFFFFF",
+      "surface-secondary": "#EEEEEB",
+      foreground: "#242522",
+      secondary: "#777873",
+      muted: "#A1A199",
+      border: "#E5E5E1"
+    },
+
+    dark: {
+      background: "#151515",
+      surface: "#1D1D1D",
+      "surface-secondary": "#252525",
+      foreground: "#F2F0EB",
+      secondary: "#AAA8A2",
+      muted: "#85837D",
+      border: "#303030"
+    }
+  };
+
+  function setTheme(theme) {
+    root.dataset.theme = theme;
+
+    const colors = palettes[theme];
+
+    document.querySelectorAll("[data-token]").forEach(element => {
+      element.textContent = colors[element.dataset.token];
+    });
+
+    icon.className = theme === "light"
+      ? "ph-fill ph-moon"
+      : "ph-fill ph-sun";
+
+    toggle.setAttribute(
+      "aria-label",
+      theme === "light" ? "Switch to dark mode" : "Switch to light mode"
+    );
+
+    metaTheme.setAttribute("content", colors.background);
+  }
+
+  toggle.addEventListener("click", () => {
+    setTheme(root.dataset.theme === "light" ? "dark" : "light");
+  });
+
+  setTheme("light");
+</script>
+
+</body>
+</html>
